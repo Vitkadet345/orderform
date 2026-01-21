@@ -1,0 +1,23 @@
+version: 1.0.{build}
+image: Ubuntu
+
+install:
+  - choco install jdk11
+  - java -jar ./artifacts/app-order.jar &
+
+build: off
+
+test_script:
+  - gradle test
+
+cache:
+  - ~/.gradle
+
+artifacts:
+  - path: build/reports/tests/test/
+    name: TestReports
+
+notifications:
+  - provider: Email
+    on_build_success: true
+    on_build_failure: true
